@@ -233,11 +233,23 @@
                 width: auto;
             }
             h2 { font-size: 1.2em; margin-bottom: 15px; }
-            .input-group { padding-left: 0; margin-bottom: 8px; }
-            .input-group label { width: 50px; margin-left: 0; font-size: 12px; }
-            .input-group input[type="date"] { flex: 1; padding: 6px; font-size: 14px; }
-            .input-group input[type="number"] { flex: 0 0 40px; padding: 6px 2px; }
-            .input-group select { min-width: 0; padding: 6px 2px; font-size: 13px; margin-left: 2px;}
+            
+            /* 入力グループ全体の調整：要素が溢れる場合は折り返せるようにする */
+            .input-group { 
+                padding-left: 0; 
+                margin-bottom: 8px; 
+                flex-wrap: wrap; /* スマホで入り切らない場合に折り返しを許可 */
+            }
+            
+            .input-group label { width: 60px; margin-left: 0; font-size: 14px; }
+            
+            /* 各入力フォームの幅を固定値ではなく柔軟に変更 */
+            .input-group input[type="date"] { flex: 1; padding: 6px; font-size: 14px; min-width: 130px; }
+            
+            /* 「期間」部分の数値・セレクトボックスの幅をスマホ用に最適化 */
+            .input-group input[type="number"] { flex: 1; padding: 6px 2px; min-width: 50px; }
+            .input-group select { flex: 1; padding: 6px 2px; font-size: 13px; margin-left: 4px; min-width: 70px; }
+            
             .input-group.checkbox-group { padding-left: 0; }
             .result-area p { font-size: 1.1rem; }
             .share-button { width: 100%; padding: 10px; }
