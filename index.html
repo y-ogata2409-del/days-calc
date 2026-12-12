@@ -164,22 +164,6 @@
             cursor: pointer;
         }
 
-        button#calculateDay, button#calculateDateDiff {
-            background-color: #28a745;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 17px;
-            transition: background-color 0.3s ease;
-            margin-top: 10px;
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
-            width: fit-content;
-        }
-
         button:hover {
             background-color: #218838;
         }
@@ -308,8 +292,6 @@
                 </select>
             </div>
             
-            <button id="calculateDay">計算</button>
-
             <div class="result-area">
                 <p>結果: <span id="resultDayCalculation"></span></p>
                 <p id="skippedDaysInfo" style="font-size: 0.8em; margin-top: 5px; color: #666;"></p>
@@ -338,8 +320,6 @@
                 <label for="endDateDiff">終了日:</label>
                 <input type="date" id="endDateDiff" title="ホイールで日付を変更できます">
             </div>
-
-            <button id="calculateDateDiff">計算</button>
 
             <div class="result-area">
                 <p>日付差: <span id="resultDateDifference"></span></p>
@@ -398,7 +378,6 @@
             const calcOffsetTypeSelect = document.getElementById('calcOffsetType');
             const includeStartDateCheckbox = document.getElementById('includeStartDate');
             const skipWeekendsCheckbox = document.getElementById('skipWeekends');
-            const calculateDayButton = document.getElementById('calculateDay');
             const resultDayCalculationSpan = document.getElementById('resultDayCalculation');
             const skippedDaysInfoSpan = document.getElementById('skippedDaysInfo');
             const resultDayCalculationWithSkippedDiv = document.getElementById('resultDayCalculationWithSkipped');
@@ -407,7 +386,6 @@
             const endDateDiffInput = document.getElementById('endDateDiff');
             const includeStartDateDiffCheckbox = document.getElementById('includeStartDateDiff');
             const skipWeekendsDiffCheckbox = document.getElementById('skipWeekendsDiff');
-            const calculateDateDiffButton = document.getElementById('calculateDateDiff');
             const resultDateDifferenceSpan = document.getElementById('resultDateDifference');
             const skippedDaysInfoDiffSpan = document.getElementById('skippedDaysInfoDiff');
             const resultDateDifferenceWithSkippedDiv = document.getElementById('resultDateDifferenceWithSkipped');
@@ -421,7 +399,7 @@
             }
 
             // --- ロジック1: 日数計算 ---
-            calculateDayButton.addEventListener('click', () => {
+            const calculateDay = () => {
                 let baseDate = new Date(calcDayBaseDateInput.value);
                 let amount = parseInt(calcAmountInput.value, 10);
                 if (isNaN(baseDate.getTime()) || isNaN(amount)) return;
@@ -465,10 +443,10 @@
                 area.classList.remove('flash-active');
                 void area.offsetWidth;
                 area.classList.add('flash-active');
-            });
+            };
 
             // --- ロジック2: 日付差 ---
-            calculateDateDiffButton.addEventListener('click', () => {
+            const calculateDateDiff = () => {
                 let startDate = new Date(startDateDiffInput.value);
                 let endDate = new Date(endDateDiffInput.value);
                 if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) return;
@@ -497,14 +475,14 @@
                 area.classList.remove('flash-active');
                 void area.offsetWidth;
                 area.classList.add('flash-active');
-            });
+            };
 
             // --- イベント連携 ---
             [calcDayBaseDateInput, calcAmountInput, calcUnitSelect, calcOffsetTypeSelect, includeStartDateCheckbox, skipWeekendsCheckbox].forEach(el => {
-                el.addEventListener('input', () => calculateDayButton.click());
+                el.addEventListener('input', calculateDay);
             });
             [startDateDiffInput, endDateDiffInput, includeStartDateDiffCheckbox, skipWeekendsDiffCheckbox].forEach(el => {
-                el.addEventListener('input', () => calculateDateDiffButton.click());
+                el.addEventListener('input', calculateDateDiff);
             });
 
             // ホイール操作
@@ -512,7 +490,7 @@
                 e.preventDefault();
                 let v = parseInt(calcAmountInput.value, 10) || 0;
                 calcAmountInput.value = e.deltaY < 0 ? v + 7 : v - 7;
-                calculateDayButton.click();
+                calculateDay();
             }, { passive: false });
 
             [calcDayBaseDateInput, startDateDiffInput, endDateDiffInput].forEach(input => {
@@ -549,8 +527,8 @@
             });
 
             // 初回計算
-            calculateDayButton.click();
-            calculateDateDiffButton.click();
+            calculateDay();
+            calculateDateDiff();
 
             // 「期間」入力欄をクリックした時に全選択する設定
             document.getElementById('calcAmount').addEventListener('focus', (e) => e.target.select());
